@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="format-detection" content="telephone=no">
+<title>VISOUND — Tecnología que Libera</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+* { -webkit-box-sizing: border-box; box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body { background: #080f1a; color: #f0fafc; font-family: 'DM Sans', sans-serif; overflow-x: hidden; -webkit-overflow-scrolling: touch; }
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0.85rem 1.2rem;
+  background: rgba(8,15,26,0.98);
+  border-bottom: 1px solid rgba(0,194,203,0.18);
+  z-index: 100;
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+}
+.nav-logo { font-family: 'Syne', sans-serif; font-size: 1.3rem; font-weight: 800; letter-spacing: 4px; color: #00c2cb; }
+.nav-links { display: none; }
+@media (min-width: 700px) {
+  nav { padding: 1.2rem 4rem; }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { color: #f0fafc; text-decoration: none; font-size: 0.8rem; letter-spacing: 1.5px; text-transform: uppercase; opacity: 0.7; font-weight: 500; }
+}
+.nav-cart {
+  display: flex; align-items: center; gap: 0.4rem;
+  background: #00c2cb; color: #080f1a; padding: 0.5rem 1rem; border-radius: 50px;
+  font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.8rem;
+  border: none; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation; min-height: 44px;
+}
+.cart-count { background: #080f1a; color: #00c2cb; width: 20px; height: 20px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.72rem; font-weight: 800; }
+
+/* HERO */
+.hero {
+  min-height: 100svh; display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  padding: 6rem 1.2rem 3rem; position: relative; text-align: center; background: #080f1a; overflow: hidden;
+}
+.hero-bg-grad {
+  position: absolute; top: 0; left: 0; right: 0; bottom: 0; pointer-events: none;
+  background: radial-gradient(ellipse 60% 50% at 50% 0%, rgba(0,194,203,0.1) 0%, transparent 70%);
+}
+.hero-content { position: relative; z-index: 2; max-width: 860px; width: 100%; }
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  border: 1px solid rgba(0,194,203,0.25); background: rgba(0,194,203,0.07);
+  padding: 0.4rem 1rem; border-radius: 50px; font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase; color: #00c2cb; margin-bottom: 1.2rem;
+}
+.badge-dot { width: 6px; height: 6px; background: #00c2cb; border-radius: 50%; display: inline-block; }
+.hero h1 { font-family: 'Syne', sans-serif; font-size: 2.6rem; font-weight: 800; line-height: 1; letter-spacing: -2px; }
+@media (min-width: 480px) { .hero h1 { font-size: 3.5rem; } }
+@media (min-width: 600px) { .hero h1 { font-size: 5rem; } }
+@media (min-width: 900px) { .hero h1 { font-size: 7rem; } }
+.hero h1 span { color: #00c2cb; display: block; }
+.hero-sub { font-size: 0.95rem; font-weight: 300; line-height: 1.8; color: rgba(240,250,252,0.6); max-width: 580px; margin: 1rem auto; }
+.hero-ctas { display: flex; gap: 0.7rem; justify-content: center; flex-wrap: wrap; margin-top: 1.6rem; }
+.btn-primary {
+  background: #00c2cb; color: #080f1a; padding: 0.85rem 1.8rem; border-radius: 50px;
+  font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.9rem; letter-spacing: 1px;
+  border: none; cursor: pointer; display: inline-block; text-decoration: none;
+  -webkit-tap-highlight-color: transparent; touch-action: manipulation; min-height: 48px;
+}
+.btn-outline {
+  background: transparent; color: #f0fafc; padding: 0.85rem 1.8rem; border-radius: 50px;
+  border: 1px solid rgba(240,250,252,0.3); font-family: 'Syne', sans-serif; font-weight: 600; font-size: 0.9rem;
+  cursor: pointer; letter-spacing: 1px; display: inline-block;
+  -webkit-tap-highlight-color: transparent; touch-action: manipulation; min-height: 48px;
+}
+.hero-stats { display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap; margin-top: 2.5rem; }
+.stat { text-align: center; }
+.stat-num { font-family: 'Syne', sans-serif; font-size: 1.8rem; font-weight: 800; color: #00c2cb; display: block; line-height: 1; }
+.stat-label { font-size: 0.68rem; color: #6e8898; letter-spacing: 1px; margin-top: 0.3rem; }
+
+/* FEATURES */
+.features-strip { display: flex; flex-direction: column; border-top: 1px solid rgba(0,194,203,0.18); border-bottom: 1px solid rgba(0,194,203,0.18); }
+@media (min-width: 700px) { .features-strip { flex-direction: row; } .feature-item { border-right: 1px solid rgba(0,194,203,0.18); border-bottom: none; } .feature-item:last-child { border-right: none; } }
+.feature-item { flex: 1; padding: 1.2rem; display: flex; align-items: center; gap: 0.8rem; border-bottom: 1px solid rgba(0,194,203,0.18); }
+.feature-icon { font-size: 1.3rem; }
+.feature-text h4 { font-family: 'Syne', sans-serif; font-size: 0.82rem; font-weight: 700; }
+.feature-text p { font-size: 0.72rem; color: #6e8898; margin-top: 0.2rem; }
+
+/* SECTION */
+section { padding: 3.5rem 1.2rem; position: relative; }
+@media (min-width: 700px) { section { padding: 6rem 4rem; } }
+.section-label { display: inline-flex; align-items: center; gap: 0.6rem; font-size: 0.7rem; letter-spacing: 3px; text-transform: uppercase; color: #00c2cb; margin-bottom: 0.7rem; }
+.section-label::before { content: ''; display: block; width: 24px; height: 1px; background: #00c2cb; }
+h2.section-title { font-family: 'Syne', sans-serif; font-size: 1.8rem; font-weight: 800; line-height: 1.1; letter-spacing: -1px; }
+@media (min-width: 700px) { h2.section-title { font-size: 3rem; } }
+
+/* PRODUCTS */
+#productos { background: #080f1a; }
+.products-header { margin-bottom: 2rem; }
+.products-grid { display: flex; flex-direction: column; gap: 1.2rem; }
+@media (min-width: 700px) { .products-grid { flex-direction: row; flex-wrap: wrap; } .product-card { flex: 1 1 300px; } }
+
+.product-card {
+  background: #0e1f30; border: 1px solid rgba(0,194,203,0.18); border-radius: 16px;
+  overflow: hidden; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; display: block; width: 100%;
+  -webkit-user-select: none; user-select: none;
+  font-family: 'DM Sans', sans-serif; color: #f0fafc; text-align: left;
+  -webkit-appearance: none; appearance: none; outline: none;
+  padding: 0; box-sizing: border-box; border: none; background: #0e1f30;
+  border: 1px solid rgba(0,194,203,0.18); border-radius: 16px;
+}
+.product-visual {
+  height: 200px; position: relative; background: #112035;
+  display: flex; align-items: center; justify-content: center; overflow: hidden;
+}
+.prod-baton { position: relative; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
+.baton-body {
+  width: 16px; height: 130px;
+  background: linear-gradient(180deg, #00c2cb 0%, #006b70 100%);
+  border-radius: 8px 8px 4px 4px; position: relative;
+  box-shadow: 0 0 24px rgba(0,194,203,0.4);
+  animation: batonFloat 3s ease-in-out infinite;
+}
+@keyframes batonFloat { 0%,100%{transform:translateY(0) rotate(-3deg)} 50%{transform:translateY(-10px) rotate(3deg)} }
+.baton-sensor { position: absolute; top: 18px; left: 50%; margin-left: -16px; width: 32px; height: 20px; background: #0d1b2a; border: 1px solid #00c2cb; border-radius: 4px; display: flex; align-items: center; justify-content: center; }
+.sensor-waves { display: flex; gap: 2px; align-items: center; }
+.sw { width: 2px; background: #00c2cb; border-radius: 2px; animation: wave 1.2s ease-in-out infinite; }
+.sw:nth-child(1){height:5px;animation-delay:0s} .sw:nth-child(2){height:9px;animation-delay:.15s} .sw:nth-child(3){height:13px;animation-delay:.3s} .sw:nth-child(4){height:9px;animation-delay:.45s} .sw:nth-child(5){height:5px;animation-delay:.6s}
+@keyframes wave { 0%,100%{transform:scaleY(0.5);opacity:0.4} 50%{transform:scaleY(1);opacity:1} }
+.baton-tip { position: absolute; bottom: -7px; left: 50%; margin-left: -5px; width: 10px; height: 14px; background: #f0fafc; border-radius: 0 0 4px 4px; }
+.ring { position: absolute; border-radius: 50%; border: 1px solid rgba(0,194,203,0.2); animation: ringExpand 3s ease-out infinite; }
+.ring:nth-child(1){width:70px;height:70px;animation-delay:0s} .ring:nth-child(2){width:120px;height:120px;animation-delay:.8s} .ring:nth-child(3){width:170px;height:170px;animation-delay:1.6s}
+@keyframes ringExpand { 0%{opacity:0.7;transform:scale(0.5)} 100%{opacity:0;transform:scale(1.4)} }
+.prod-vaso { position: relative; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
+.vaso-body { width: 66px; height: 96px; background: rgba(0,194,203,0.07); border: 2px solid rgba(0,194,203,0.45); border-radius: 4px 4px 12px 12px; position: relative; overflow: hidden; }
+.water-level {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  background: linear-gradient(180deg, rgba(0,194,203,0.55) 0%, rgba(0,100,110,0.8) 100%);
+  animation: waterRise 4s ease-in-out infinite; border-radius: 0 0 10px 10px;
+}
+@keyframes waterRise { 0%{height:28%} 70%{height:84%} 80%{height:84%} 100%{height:28%} }
+.alert-bubble { position: absolute; top: -12px; right: -12px; width: 30px; height: 30px; background: #00c2cb; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.85rem; animation: alertBlink 4s ease-in-out infinite; }
+@keyframes alertBlink { 0%,60%,100%{opacity:0} 70%,90%{opacity:1} 80%{opacity:0.4} }
+.sensor-bar { position: absolute; right: -16px; top: 8px; width: 8px; height: 76px; background: #0e1f30; border: 1px solid #00c2cb; border-radius: 4px; overflow: hidden; }
+.sensor-fill { position: absolute; bottom: 0; left: 0; right: 0; background: #00c2cb; animation: sensorFill 4s ease-in-out infinite; }
+@keyframes sensorFill { 0%{height:28%} 70%{height:84%} 80%{height:84%} 100%{height:28%} }
+.product-visual .tag { position: absolute; top: 0.8rem; left: 0.8rem; background: rgba(0,194,203,0.15); border: 1px solid rgba(0,194,203,0.3); color: #00c2cb; padding: 0.22rem 0.65rem; border-radius: 50px; font-size: 0.65rem; letter-spacing: 1px; text-transform: uppercase; font-weight: 600; }
+.tag-green { background: rgba(0,168,120,0.15) !important; color: #00e5a0 !important; border-color: rgba(0,168,120,0.3) !important; }
+.product-body { padding: 1.2rem; }
+.product-body h3 { font-family: 'Syne', sans-serif; font-size: 1.1rem; font-weight: 700; margin-bottom: 0.45rem; }
+.product-desc { font-size: 0.82rem; color: #6e8898; line-height: 1.7; margin-bottom: 0.9rem; }
+.product-specs { display: flex; flex-direction: column; gap: 0.3rem; margin-bottom: 1rem; }
+.spec-row { display: flex; align-items: center; gap: 0.5rem; font-size: 0.78rem; color: rgba(240,250,252,0.6); }
+.spec-row::before { content: '✓'; color: #00c2cb; font-weight: 700; font-size: 0.8rem; flex-shrink: 0; }
+.product-footer { display: flex; align-items: center; justify-content: space-between; border-top: 1px solid rgba(0,194,203,0.18); padding-top: 1rem; }
+.price { font-family: 'Syne', sans-serif; font-size: 1.3rem; font-weight: 800; color: #00c2cb; }
+.price span { font-size: 0.72rem; color: #6e8898; font-weight: 400; }
+.btn-add { background: #00c2cb; color: #080f1a; border: none; padding: 0.65rem 1.1rem; border-radius: 50px; font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.8rem; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; min-height: 44px; }
+
+/* Bundle */
+.bundle-card { background: #0e1f30; border: 1px solid rgba(0,194,203,0.28); border-radius: 16px; padding: 1.5rem; display: flex; align-items: flex-start; gap: 1.5rem; flex-wrap: wrap; position: relative; width: 100%; }
+.bundle-badge { position: absolute; top: 1rem; right: 1rem; background: #00c2cb; color: #080f1a; padding: 0.28rem 0.75rem; border-radius: 50px; font-family: 'Syne', sans-serif; font-weight: 800; font-size: 0.72rem; letter-spacing: 1px; }
+.bundle-info { flex: 1 1 220px; }
+.bundle-info h3 { font-family: 'Syne', sans-serif; font-size: 1.2rem; font-weight: 800; margin-bottom: 0.5rem; }
+.bundle-info p { color: #6e8898; font-size: 0.83rem; line-height: 1.7; max-width: 400px; }
+.bundle-pricing { text-align: center; width: 100%; }
+@media (min-width: 600px) { .bundle-pricing { width: auto; } }
+.original-price { font-size: 0.88rem; color: #6e8898; text-decoration: line-through; margin-bottom: 0.2rem; }
+.bundle-price { font-family: 'Syne', sans-serif; font-size: 2.2rem; font-weight: 800; color: #00c2cb; line-height: 1; }
+.bundle-price span { font-size: 0.88rem; font-weight: 400; color: #6e8898; }
+.btn-bundle { margin-top: 0.9rem; background: #00c2cb; color: #080f1a; border: none; padding: 0.9rem 2rem; border-radius: 50px; font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.9rem; cursor: pointer; letter-spacing: 1px; display: block; width: 100%; -webkit-tap-highlight-color: transparent; touch-action: manipulation; min-height: 48px; }
+
+/* HOW IT WORKS */
+#como-funciona { background: #0d1b2a; border-top: 1px solid rgba(0,194,203,0.18); border-bottom: 1px solid rgba(0,194,203,0.18); }
+.how-grid { display: flex; flex-direction: column; gap: 2.5rem; margin-top: 2rem; }
+@media (min-width: 900px) { .how-grid { flex-direction: row; align-items: center; gap: 4rem; } .how-steps, .device-panel { flex: 1; } }
+.how-steps { display: flex; flex-direction: column; gap: 1.2rem; }
+.step { display: flex; gap: 1rem; align-items: flex-start; padding: 1rem; border-radius: 14px; border: 1px solid transparent; }
+.step-num { min-width: 40px; height: 40px; background: rgba(0,194,203,0.1); border: 1px solid rgba(0,194,203,0.18); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-family: 'Syne', sans-serif; font-weight: 800; color: #00c2cb; font-size: 0.95rem; }
+.step-content h4 { font-family: 'Syne', sans-serif; font-size: 0.9rem; font-weight: 700; margin-bottom: 0.3rem; }
+.step-content p { font-size: 0.8rem; color: #6e8898; line-height: 1.7; }
+.device-panel { background: #0e1f30; border: 1px solid rgba(0,194,203,0.18); border-radius: 20px; padding: 1.5rem; display: flex; flex-direction: column; align-items: center; gap: 1.2rem; }
+.device-tabs { display: flex; gap: 0.5rem; width: 100%; }
+.dtab { flex: 1; padding: 0.65rem; border-radius: 8px; border: none; font-family: 'Syne', sans-serif; font-size: 0.8rem; font-weight: 600; cursor: pointer; background: rgba(0,194,203,0.08); color: #6e8898; -webkit-tap-highlight-color: transparent; touch-action: manipulation; min-height: 44px; }
+.dtab.active { background: #00c2cb; color: #080f1a; }
+.device-demo { width: 100%; min-height: 150px; display: flex; align-items: center; justify-content: center; }
+.demo-content { width: 100%; }
+.demo-label { font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase; color: #00c2cb; margin-bottom: 0.4rem; }
+.demo-value { font-family: 'Syne', sans-serif; font-size: 1.7rem; font-weight: 800; margin-bottom: 0.7rem; }
+.demo-bar-wrap { background: rgba(0,194,203,0.08); border-radius: 50px; height: 8px; overflow: hidden; margin-bottom: 0.35rem; }
+.demo-bar { height: 100%; background: #00c2cb; border-radius: 50px; }
+.demo-sub { font-size: 0.73rem; color: #6e8898; }
+.demo-alert { background: rgba(0,194,203,0.08); border: 1px solid #00c2cb; border-radius: 10px; padding: 0.9rem; text-align: center; width: 100%; margin-top: 0.8rem; }
+.demo-alert-icon { font-size: 1.7rem; margin-bottom: 0.4rem; }
+.demo-alert-text { font-family: 'Syne', sans-serif; font-weight: 700; color: #00c2cb; }
+.demo-alert-sub { font-size: 0.73rem; color: #6e8898; margin-top: 0.2rem; }
+
+/* TESTIMONIALS */
+#testimonios { background: #080f1a; }
+.testimonials-grid { display: flex; flex-direction: column; gap: 1rem; margin-top: 2rem; }
+@media (min-width: 700px) { .testimonials-grid { flex-direction: row; flex-wrap: wrap; } .testimonial { flex: 1 1 260px; } }
+.testimonial { background: #0e1f30; border: 1px solid rgba(0,194,203,0.18); border-radius: 14px; padding: 1.3rem; }
+.testimonial-stars { color: #00c2cb; font-size: 0.82rem; margin-bottom: 0.8rem; letter-spacing: 3px; }
+.testimonial p { font-size: 0.85rem; color: rgba(240,250,252,0.75); line-height: 1.8; font-style: italic; margin-bottom: 0.9rem; }
+.testimonial-author { display: flex; align-items: center; gap: 0.7rem; }
+.avatar { width: 36px; height: 36px; border-radius: 50%; background: #00c2cb; display: flex; align-items: center; justify-content: center; font-family: 'Syne', sans-serif; font-weight: 800; color: #080f1a; font-size: 0.82rem; flex-shrink: 0; }
+.author-info strong { display: block; font-size: 0.83rem; font-weight: 600; }
+.author-info span { font-size: 0.72rem; color: #6e8898; }
+
+/* FAQ */
+#faq { background: #0d1b2a; border-top: 1px solid rgba(0,194,203,0.18); }
+.faq-list { max-width: 700px; margin: 2rem auto 0; display: flex; flex-direction: column; gap: 0.6rem; }
+.faq-item { background: #0e1f30; border: 1px solid rgba(0,194,203,0.18); border-radius: 10px; overflow: hidden; }
+.faq-item.open { border-color: rgba(0,194,203,0.4); }
+.faq-q { padding: 1rem 1.2rem; cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-weight: 500; font-size: 0.85rem; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; touch-action: manipulation; min-height: 52px; }
+.faq-item.open .faq-q { color: #00c2cb; }
+.faq-icon { font-size: 1.1rem; color: #00c2cb; transition: transform 0.3s; display: inline-block; flex-shrink: 0; margin-left: 0.5rem; }
+.faq-item.open .faq-icon { transform: rotate(45deg); }
+.faq-a { max-height: 0; overflow: hidden; transition: max-height 0.4s ease, padding 0.3s; font-size: 0.83rem; color: #6e8898; line-height: 1.8; }
+.faq-item.open .faq-a { max-height: 250px; padding: 0 1.2rem 1.1rem; }
+
+/* ORDER FORM */
+#pedido { background: #080f1a; border-top: 1px solid rgba(0,194,203,0.18); }
+.order-wrapper { display: flex; flex-direction: column; gap: 2.5rem; margin-top: 2rem; }
+@media (min-width: 900px) { .order-wrapper { flex-direction: row; align-items: flex-start; gap: 4rem; } .order-summary, .order-form-wrap { flex: 1; } }
+.order-summary h3 { font-family: 'Syne', sans-serif; font-size: 1.1rem; font-weight: 700; margin-bottom: 1rem; }
+.summary-list { display: flex; flex-direction: column; gap: 0.7rem; }
+.summary-item { display: flex; justify-content: space-between; align-items: center; padding: 0.85rem 1rem; background: #0e1f30; border: 1px solid rgba(0,194,203,0.18); border-radius: 10px; font-size: 0.84rem; }
+.summary-item.active { border-color: rgba(0,194,203,0.45); background: rgba(0,194,203,0.05); }
+.summary-item-price { font-family: 'Syne', sans-serif; font-weight: 700; color: #00c2cb; white-space: nowrap; margin-left: 0.5rem; }
+.summary-total { display: flex; justify-content: space-between; align-items: center; padding: 0.9rem 0; border-top: 1px solid rgba(0,194,203,0.18); margin-top: 0.8rem; }
+.total-label { font-size: 0.85rem; font-weight: 600; }
+.total-price { font-family: 'Syne', sans-serif; font-size: 1.5rem; font-weight: 800; color: #00c2cb; }
+.order-form { display: flex; flex-direction: column; gap: 0.9rem; }
+.form-row { display: flex; flex-direction: column; gap: 0.9rem; }
+@media (min-width: 500px) { .form-row { flex-direction: row; } .form-row .form-group { flex: 1; } }
+.form-group { display: flex; flex-direction: column; gap: 0.3rem; }
+.form-group label { font-size: 0.72rem; letter-spacing: 1px; text-transform: uppercase; color: #6e8898; font-weight: 500; }
+.form-group input, .form-group select, .form-group textarea {
+  background: #0e1f30; border: 1px solid rgba(0,194,203,0.2); color: #f0fafc; padding: 0.85rem 0.9rem;
+  border-radius: 9px; font-family: 'DM Sans', sans-serif; font-size: 16px; outline: none;
+  -webkit-appearance: none; appearance: none; width: 100%;
+}
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: #00c2cb; }
+.form-group textarea { resize: vertical; min-height: 75px; }
+.form-group select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2300c2cb' stroke-width='2' fill='none'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 0.9rem center; padding-right: 2.5rem; }
+.product-selector { display: flex; gap: 0.6rem; }
+.product-choice { flex: 1; background: #0e1f30; border: 1px solid rgba(0,194,203,0.18); border-radius: 9px; padding: 0.75rem 0.4rem; cursor: pointer; text-align: center; -webkit-tap-highlight-color: transparent; touch-action: manipulation; -webkit-user-select: none; user-select: none; font-family: 'DM Sans', sans-serif; color: #f0fafc; min-height: 80px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.product-choice.selected { border-color: #00c2cb; background: rgba(0,194,203,0.08); }
+.pc-name { font-family: 'Syne', sans-serif; font-size: 0.7rem; font-weight: 700; }
+.pc-price { font-size: 0.62rem; color: #00c2cb; margin-top: 0.2rem; }
+.pc-icon { font-size: 1.4rem; margin-bottom: 0.25rem; }
+.btn-submit {
+  background: #00c2cb; color: #080f1a; border: none; padding: 1rem; border-radius: 10px;
+  font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.95rem; cursor: pointer;
+  letter-spacing: 1px; width: 100%; -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation; margin-top: 0.4rem; min-height: 52px;
+}
+.btn-whatsapp {
+  display: flex; align-items: center; justify-content: center; gap: 0.6rem;
+  background: #25d366; color: #fff; border: none; padding: 0.9rem; border-radius: 10px;
+  font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.9rem; cursor: pointer;
+  letter-spacing: 0.5px; width: 100%; text-decoration: none; -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation; min-height: 52px; margin-top: 0.6rem;
+  box-shadow: 0 4px 20px rgba(37,211,102,0.3);
+}
+
+/* MODAL */
+.modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 200; background: rgba(8,15,26,0.96); display: flex; align-items: center; justify-content: center; opacity: 0; pointer-events: none; transition: opacity 0.3s; padding: 1.2rem; }
+.modal-overlay.show { opacity: 1; pointer-events: auto; }
+.modal { background: #0e1f30; border: 1px solid rgba(0,194,203,0.3); border-radius: 20px; padding: 2rem; max-width: 400px; width: 100%; text-align: center; transform: translateY(20px); transition: transform 0.35s ease; }
+.modal-overlay.show .modal { transform: translateY(0); }
+.modal-icon { font-size: 3rem; margin-bottom: 0.8rem; }
+.modal h3 { font-family: 'Syne', sans-serif; font-size: 1.3rem; font-weight: 800; margin-bottom: 0.6rem; }
+.modal p { color: #6e8898; font-size: 0.85rem; line-height: 1.7; margin-bottom: 1.2rem; }
+.modal-wa-btn {
+  display: flex; align-items: center; justify-content: center; gap: 0.6rem;
+  background: #25d366; color: #fff; border: none; padding: 0.9rem 1.5rem; border-radius: 50px;
+  font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.88rem;
+  cursor: pointer; width: 100%; margin-bottom: 0.8rem; text-decoration: none;
+  -webkit-tap-highlight-color: transparent; min-height: 48px;
+}
+.modal-close-btn {
+  display: block; width: 100%; background: transparent; color: #6e8898; border: 1px solid rgba(0,194,203,0.2);
+  padding: 0.75rem; border-radius: 50px; font-family: 'Syne', sans-serif; font-size: 0.85rem;
+  cursor: pointer; -webkit-tap-highlight-color: transparent; min-height: 44px;
+}
+
+/* CART */
+.cart-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 150; background: rgba(8,15,26,0.75); opacity: 0; pointer-events: none; transition: opacity 0.3s; }
+.cart-overlay.show { opacity: 1; pointer-events: auto; }
+.cart-drawer { position: fixed; right: 0; top: 0; bottom: 0; width: 320px; max-width: 90vw; background: #0d1b2a; border-left: 1px solid rgba(0,194,203,0.18); z-index: 151; transform: translateX(100%); transition: transform 0.35s ease; display: flex; flex-direction: column; -webkit-overflow-scrolling: touch; }
+.cart-overlay.show .cart-drawer { transform: translateX(0); }
+.cart-header { padding: 1.2rem; border-bottom: 1px solid rgba(0,194,203,0.18); display: flex; justify-content: space-between; align-items: center; }
+.cart-header h3 { font-family: 'Syne', sans-serif; font-size: 1.05rem; font-weight: 700; }
+.cart-close { background: none; border: none; color: #6e8898; font-size: 1.2rem; cursor: pointer; -webkit-tap-highlight-color: transparent; padding: 0.5rem; min-width: 44px; min-height: 44px; display: flex; align-items: center; justify-content: center; }
+.cart-items { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 1.2rem; display: flex; flex-direction: column; gap: 0.8rem; }
+.cart-empty { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; gap: 0.8rem; color: #6e8898; }
+.cart-empty-icon { font-size: 2.5rem; opacity: 0.4; }
+.cart-item { background: #0e1f30; border: 1px solid rgba(0,194,203,0.18); border-radius: 10px; padding: 0.85rem; display: flex; gap: 0.7rem; align-items: center; }
+.cart-item-icon { font-size: 1.5rem; min-width: 34px; text-align: center; }
+.cart-item-info { flex: 1; }
+.cart-item-info strong { display: block; font-size: 0.85rem; font-weight: 600; }
+.cart-item-info span { font-size: 0.76rem; color: #00c2cb; font-family: 'Syne', sans-serif; font-weight: 700; }
+.cart-item-remove { background: none; border: none; color: #6e8898; cursor: pointer; font-size: 1rem; padding: 0.4rem; -webkit-tap-highlight-color: transparent; min-width: 36px; min-height: 36px; display: flex; align-items: center; justify-content: center; }
+.cart-footer { padding: 1.2rem; border-top: 1px solid rgba(0,194,203,0.18); }
+.cart-total-row { display: flex; justify-content: space-between; margin-bottom: 0.9rem; }
+.cart-total-label { font-size: 0.85rem; color: #6e8898; }
+.cart-total-price { font-family: 'Syne', sans-serif; font-size: 1.25rem; font-weight: 800; color: #00c2cb; }
+.btn-checkout { width: 100%; background: #00c2cb; color: #080f1a; border: none; padding: 0.9rem; border-radius: 9px; font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.88rem; cursor: pointer; letter-spacing: 1px; -webkit-tap-highlight-color: transparent; touch-action: manipulation; min-height: 48px; }
+
+/* FOOTER */
+footer { background: #080f1a; border-top: 1px solid rgba(0,194,203,0.18); padding: 2.5rem 1.2rem; text-align: center; }
+.footer-logo { font-family: 'Syne', sans-serif; font-size: 1.6rem; font-weight: 800; letter-spacing: 6px; color: #00c2cb; margin-bottom: 0.7rem; }
+.footer-tagline { font-size: 0.8rem; color: #6e8898; margin-bottom: 1.3rem; }
+.footer-links { display: flex; gap: 1.2rem; justify-content: center; flex-wrap: wrap; margin-bottom: 1.3rem; }
+.footer-links a { color: #6e8898; text-decoration: none; font-size: 0.78rem; letter-spacing: 1px; }
+.footer-copy { font-size: 0.7rem; color: rgba(110,136,152,0.5); }
+</style>
+</head>
+<body>
+
+<nav id="mainNav">
+  <div class="nav-logo">VISOUND</div>
+  <ul class="nav-links">
+    <li><a href="#productos">Productos</a></li>
+    <li><a href="#como-funciona">Cómo funciona</a></li>
+    <li><a href="#testimonios">Testimonios</a></li>
+    <li><a href="#pedido">Pedir ahora</a></li>
+  </ul>
+  <button class="nav-cart" id="btnCarrito" type="button">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+    Carrito <span class="cart-count" id="cartCount">0</span>
+  </button>
+</nav>
+
+<section class="hero" id="inicio">
+  <div class="hero-bg-grad"></div>
+  <div class="hero-content">
+    <div class="hero-badge"><span class="badge-dot"></span> Tecnología Asistida · Cali, Colombia</div>
+    <h1>Tecnología<span>que libera.</span></h1>
+    <p class="hero-sub">Dispositivos ultrasónicos de bajo costo que devuelven independencia y seguridad a personas con discapacidad visual en su vida diaria.</p>
+    <div class="hero-ctas">
+      <button class="btn-primary" type="button" id="btnVerProductos">Ver productos →</button>
+      <button class="btn-outline" type="button" id="btnComoFunciona">¿Cómo funciona?</button>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-num">285M</span><span class="stat-label">Afectados (OMS)</span></div>
+      <div class="stat"><span class="stat-num">94%</span><span class="stat-label">Aceptación</span></div>
+      <div class="stat"><span class="stat-num">870K</span><span class="stat-label">COP · Kit completo</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="features-strip">
+  <div class="feature-item"><span class="feature-icon">⚡</span><div class="feature-text"><h4>Respuesta Inmediata</h4><p>Alerta en menos de 50ms</p></div></div>
+  <div class="feature-item"><span class="feature-icon">🔋</span><div class="feature-text"><h4>Batería Recargable</h4><p>Duración de todo el día</p></div></div>
+  <div class="feature-item"><span class="feature-icon">🛡️</span><div class="feature-text"><h4>Resistente</h4><p>Estructura PVC reforzada</p></div></div>
+  <div class="feature-item"><span class="feature-icon">📦</span><div class="feature-text"><h4>Envío a domicilio</h4><p>Cali y área metropolitana</p></div></div>
+  <div class="feature-item"><span class="feature-icon">🔧</span><div class="feature-text"><h4>Garantía</h4><p>3 meses de soporte técnico</p></div></div>
+</div>
+
+<section id="productos">
+  <div class="products-header">
+    <div class="section-label">Catálogo</div>
+    <h2 class="section-title">Nuestros Productos</h2>
+  </div>
+  <div class="products-grid">
+    <button class="product-card" id="cardBaton" type="button">
+      <div class="product-visual">
+        <div class="tag">Más vendido</div>
+        <div class="prod-baton">
+          <div class="ring"></div><div class="ring"></div><div class="ring"></div>
+          <div class="baton-body"><div class="baton-sensor"><div class="sensor-waves"><div class="sw"></div><div class="sw"></div><div class="sw"></div><div class="sw"></div><div class="sw"></div></div></div><div class="baton-tip"></div></div>
+        </div>
+      </div>
+      <div class="product-body">
+        <h3>Bastón Ultrasónico VISOUND</h3>
+        <p class="product-desc">Detecta obstáculos a diferentes distancias y alturas. Ideal para movilidad segura en calles, andenes y espacios interiores.</p>
+        <div class="product-specs">
+          <div class="spec-row">Sensor HC-SR04 (hasta 40 cm)</div>
+          <div class="spec-row">Alerta sonora por buzzer</div>
+          <div class="spec-row">Arduino Nano + batería recargable</div>
+          <div class="spec-row">Estructura PVC ligera y resistente</div>
+        </div>
+        <div class="product-footer">
+          <div class="price">$610.000 <span>COP</span></div>
+          <span class="btn-add" id="btnAddBaton">+ Agregar</span>
+        </div>
+      </div>
+    </button>
+    <button class="product-card" id="cardVaso" type="button">
+      <div class="product-visual">
+        <div class="tag tag-green">Innovación</div>
+        <div class="prod-vaso">
+          <div class="vaso-body"><div class="water-level"></div></div>
+          <div class="alert-bubble">🔔</div>
+          <div class="sensor-bar"><div class="sensor-fill"></div></div>
+        </div>
+      </div>
+      <div class="product-body">
+        <h3>Vaso Medidor Ultrasónico</h3>
+        <p class="product-desc">Detecta el nivel de líquido y emite alerta sonora cuando está próximo a llenarse. Evita derrames y quemaduras.</p>
+        <div class="product-specs">
+          <div class="spec-row">Sensor de nivel de agua</div>
+          <div class="spec-row">Alerta progresiva antes del tope</div>
+          <div class="spec-row">Diseño compacto y portátil</div>
+          <div class="spec-row">Fácil de limpiar y mantener</div>
+        </div>
+        <div class="product-footer">
+          <div class="price">$310.000 <span>COP</span></div>
+          <span class="btn-add" id="btnAddVaso">+ Agregar</span>
+        </div>
+      </div>
+    </button>
+    <div class="bundle-card">
+      <span class="bundle-badge">💰 Ahorra $50.000</span>
+      <div class="bundle-info">
+        <h3>🦯🥤 Kit Completo VISOUND</h3>
+        <p>Los dos dispositivos juntos para una vida completamente independiente: movilidad segura y manejo autónomo de líquidos.</p>
+        <div class="product-specs" style="margin-top:1rem">
+          <div class="spec-row">Bastón + Vaso medidor</div>
+          <div class="spec-row">Garantía extendida de 6 meses</div>
+          <div class="spec-row">Soporte técnico prioritario</div>
+          <div class="spec-row">Envío sin costo adicional a Cali</div>
+        </div>
+      </div>
+      <div class="bundle-pricing">
+        <div class="original-price">Valor individual: $920.000</div>
+        <div class="bundle-price">$870.000 <span>COP</span></div>
+        <button class="btn-bundle" id="btnAddKit" type="button">Pedir Kit Completo →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="como-funciona">
+  <div><div class="section-label">Funcionamiento</div><h2 class="section-title">¿Cómo funciona?</h2></div>
+  <div class="how-grid">
+    <div class="how-steps">
+      <div class="step"><div class="step-num">01</div><div class="step-content"><h4>Emisión de ondas ultrasónicas</h4><p>El sensor HC-SR04 emite pulsos de sonido de alta frecuencia invisibles al oído humano, que se propagan en el entorno.</p></div></div>
+      <div class="step"><div class="step-num">02</div><div class="step-content"><h4>Detección del eco</h4><p>Cuando las ondas rebotan en un obstáculo, el sensor las capta y calcula la distancia mediante el tiempo de respuesta.</p></div></div>
+      <div class="step"><div class="step-num">03</div><div class="step-content"><h4>Procesamiento Arduino Nano</h4><p>El microcontrolador recibe los datos y determina si la distancia supera el umbral de seguridad programado.</p></div></div>
+      <div class="step"><div class="step-num">04</div><div class="step-content"><h4>Alerta sonora inmediata</h4><p>Si hay un obstáculo cercano o el líquido está por llenarse, el buzzer emite una señal de alerta clara en menos de 50ms.</p></div></div>
+    </div>
+    <div class="device-panel">
+      <div class="device-tabs">
+        <button class="dtab active" id="tabBaton" type="button">🦯 Bastón</button>
+        <button class="dtab" id="tabVaso" type="button">🥤 Vaso</button>
+      </div>
+      <div class="device-demo">
+        <div class="demo-content" id="batonDemo">
+          <div class="demo-label">Distancia detectada</div>
+          <div class="demo-value" id="distVal">24 cm</div>
+          <div class="demo-bar-wrap"><div class="demo-bar" id="distBar" style="width:60%"></div></div>
+          <div class="demo-sub" id="distStatus">🟢 Camino despejado</div>
+          <br>
+          <div class="demo-label">Zona de alerta</div>
+          <div class="demo-bar-wrap"><div class="demo-bar" style="width:100%;background:rgba(0,194,203,0.3)"></div></div>
+          <div class="demo-sub">Activa a menos de 1.5 m</div>
+        </div>
+        <div class="demo-content" id="vasoDemo" style="display:none">
+          <div class="demo-label">Nivel del líquido</div>
+          <div class="demo-value" id="nivelVal">35%</div>
+          <div class="demo-bar-wrap"><div class="demo-bar" id="nivelBar" style="width:35%"></div></div>
+          <div class="demo-sub" id="nivelStatus">🟢 Llenado seguro</div>
+          <div class="demo-alert" id="vasoAlert" style="display:none">
+            <div class="demo-alert-icon">🔔</div>
+            <div class="demo-alert-text">¡Alerta! Nivel máximo</div>
+            <div class="demo-alert-sub">Detén el llenado ahora</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="testimonios">
+  <div><div class="section-label">Comunidad</div><h2 class="section-title">Lo que dicen las personas</h2></div>
+  <div class="testimonials-grid">
+    <div class="testimonial"><div class="testimonial-stars">★★★★★</div><p>"Con el bastón VISOUND puedo caminar al parque solo por primera vez en años. La alerta es muy clara y me da tiempo de reaccionar."</p><div class="testimonial-author"><div class="avatar">CR</div><div class="author-info"><strong>Carlos R.</strong><span>Usuario · Barrio Calipso, Cali</span></div></div></div>
+    <div class="testimonial"><div class="testimonial-stars">★★★★★</div><p>"Le regalé el kit completo a mi mamá. Dice que ya no le da miedo servir el café caliente sola. El vaso le avisa justo antes de llenarse."</p><div class="testimonial-author"><div class="avatar">LP</div><div class="author-info"><strong>Lucía P.</strong><span>Familiar · Las Vegas de Comfandi</span></div></div></div>
+    <div class="testimonial"><div class="testimonial-stars">★★★★☆</div><p>"Lo probé en los pasillos del colegio y funciona muy bien. Detecta puertas y personas a buena distancia. El precio es justo."</p><div class="testimonial-author"><div class="avatar">MF</div><div class="author-info"><strong>Prof. M. Fuentes</strong><span>Docente · Colegio San Pedro Claver</span></div></div></div>
+  </div>
+</section>
+
+<section id="faq">
+  <div style="text-align:center;margin-bottom:0.5rem"><div class="section-label" style="justify-content:center">Preguntas frecuentes</div><h2 class="section-title">¿Tienes dudas?</h2></div>
+  <div class="faq-list">
+    <div class="faq-item"><div class="faq-q">¿En cuánto tiempo llega el pedido? <span class="faq-icon">+</span></div><div class="faq-a">Los envíos dentro de Cali se realizan en 2 a 5 días hábiles después de confirmar el pago. Te notificamos por WhatsApp con el seguimiento de tu pedido.</div></div>
+    <div class="faq-item"><div class="faq-q">¿Qué garantía tienen los productos? <span class="faq-icon">+</span></div><div class="faq-a">El bastón y el vaso tienen garantía de 3 meses. El Kit Completo incluye 6 meses de garantía. Si presenta fallas, lo reparamos o reemplazamos sin costo.</div></div>
+    <div class="faq-item"><div class="faq-q">¿Cómo se carga la batería? <span class="faq-icon">+</span></div><div class="faq-a">Ambos dispositivos usan baterías recargables por cable USB. Una carga completa tarda 2 horas y ofrece hasta 8 horas de uso continuo.</div></div>
+    <div class="faq-item"><div class="faq-q">¿Sirve para personas con baja visión parcial? <span class="faq-icon">+</span></div><div class="faq-a">Sí. El bastón ultrasónico es útil tanto para ceguera total como parcial. La alerta sonora complementa cualquier capacidad visual residual.</div></div>
+    <div class="faq-item"><div class="faq-q">¿Puedo pagar contra entrega? <span class="faq-icon">+</span></div><div class="faq-a">Sí, ofrecemos pago contra entrega dentro de Cali. Para envíos fuera de la ciudad se requiere anticipo del 50%. También aceptamos Nequi y transferencia bancaria.</div></div>
+  </div>
+</section>
+
+<section id="pedido">
+  <div>
+    <div class="section-label">Pedir ahora</div>
+    <h2 class="section-title">Haz tu pedido</h2>
+    <p style="color:#6e8898;margin-top:0.6rem;font-size:0.85rem">Completa el formulario y te llegará tu pedido por WhatsApp. Te contactamos en menos de 24 horas.</p>
+  </div>
+  <div class="order-wrapper">
+    <div class="order-summary">
+      <h3>Resumen de pedido</h3>
+      <div class="summary-list">
+        <div class="summary-item" id="sum-baton"><span>🦯 Bastón Ultrasónico</span><span class="summary-item-price">$280.000</span></div>
+        <div class="summary-item" id="sum-vaso"><span>🥤 Vaso Medidor</span><span class="summary-item-price">$250.000</span></div>
+        <div class="summary-item" id="sum-kit"><span>🦯🥤 Kit Completo</span><span class="summary-item-price">$870.000</span></div>
+      </div>
+      <div class="summary-total"><span class="total-label">Total seleccionado</span><span class="total-price" id="summaryTotal">—</span></div>
+    </div>
+    <div class="order-form-wrap">
+      <div class="order-form" id="orderForm">
+        <div class="form-group">
+          <label>Seleccionar producto</label>
+          <div class="product-selector">
+            <div class="product-choice" id="choice-baton" role="button" tabindex="0"><div class="pc-icon">🦯</div><div class="pc-name">Bastón</div><div class="pc-price">$280.000</div></div>
+            <div class="product-choice" id="choice-vaso" role="button" tabindex="0"><div class="pc-icon">🥤</div><div class="pc-name">Vaso</div><div class="pc-price">$250.000</div></div>
+            <div class="product-choice" id="choice-kit" role="button" tabindex="0"><div class="pc-icon">📦</div><div class="pc-name">Kit</div><div class="pc-price">$870.000</div></div>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Nombre completo</label><input type="text" id="fNombre" placeholder="Tu nombre completo" autocomplete="name"></div>
+          <div class="form-group"><label>Teléfono / WhatsApp</label><input type="tel" id="fTelefono" placeholder="300 000 0000" autocomplete="tel"></div>
+        </div>
+        <div class="form-group"><label>Correo electrónico</label><input type="email" id="fCorreo" placeholder="tu@correo.com" autocomplete="email"></div>
+        <div class="form-group"><label>Dirección de entrega</label><input type="text" id="fDireccion" placeholder="Calle, barrio, ciudad" autocomplete="street-address"></div>
+        <div class="form-group">
+          <label>Forma de pago</label>
+          <select id="fPago">
+            <option value="" disabled selected>Selecciona una opción</option>
+            <option>Contra entrega (Cali)</option>
+            <option>Transferencia bancaria</option>
+            <option>Nequi</option>
+            <option>Daviplata</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Mensaje adicional (opcional)</label><textarea id="fMensaje" placeholder="¿Alguna indicación especial?"></textarea></div>
+        <button type="button" class="btn-submit" id="btnEnviar">Enviar pedido por WhatsApp →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">VISOUND</div>
+  <p class="footer-tagline">Tecnología asistida hecha en Cali, Colombia 🇨🇴</p>
+  <div class="footer-links">
+    <a href="#inicio">Inicio</a>
+    <a href="#productos">Productos</a>
+    <a href="#como-funciona">Cómo funciona</a>
+    <a href="#pedido">Pedir</a>
+    <a href="https://wa.me/573016884019" target="_blank">WhatsApp</a>
+  </div>
+  <p class="footer-copy">©️ 2026 VISOUND · Samuel F. Castañeda &amp; Katalina García · Colegio Parroquial San Pedro Claver</p>
+</footer>
+
+<!-- Cart -->
+<div class="cart-overlay" id="cartOverlay">
+  <div class="cart-drawer" id="cartDrawer">
+    <div class="cart-header"><h3>Tu carrito</h3><button class="cart-close" id="btnCerrarCarrito" type="button">✕</button></div>
+    <div class="cart-items" id="cartItems"><div class="cart-empty"><div class="cart-empty-icon">🛒</div><p>Tu carrito está vacío</p></div></div>
+    <div class="cart-footer" id="cartFooter" style="display:none">
+      <div class="cart-total-row"><span class="cart-total-label">Total</span><span class="cart-total-price" id="cartTotal">$0</span></div>
+      <button class="btn-checkout" id="btnCheckout" type="button">Proceder al pedido →</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal -->
+<div class="modal-overlay" id="successModal">
+  <div class="modal">
+    <div class="modal-icon">🎉</div>
+    <h3>¡Pedido listo!</h3>
+    <p id="modalMsg">Tu pedido ha sido preparado. Al presionar el botón de abajo se abrirá WhatsApp con toda la información para enviarnos.</p>
+    <a class="modal-wa-btn" id="waLink" href="#" target="_blank" rel="noopener">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Enviar por WhatsApp
+    </a>
+    <button class="modal-close-btn" id="btnCerrarModal" type="button">Cerrar</button>
+  </div>
+</div>
+
+<script>
+// ── UTILS ──────────────────────────────────────────────────────────────────
+function goTo(id) {
+  var el = document.getElementById(id);
+  if (!el) return;
+  var top = el.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop) - 64;
+  try { window.scrollTo({ top: top, behavior: 'smooth' }); }
+  catch(e) { window.scrollTo(0, top); }
+}
+
+// ── CART ───────────────────────────────────────────────────────────────────
+var cartItems = [];
+
+function toggleCart() {
+  var ov = document.getElementById('cartOverlay');
+  ov.classList.toggle('show');
+}
+
+function addToCart(name, price, icon, num) {
+  cartItems.push({ name: name, price: price, icon: icon, num: num, id: Date.now() });
+  renderCart();
+  // flash carrito abierto brevemente
+  var ov = document.getElementById('cartOverlay');
+  ov.classList.add('show');
+}
+
+function removeFromCart(id) {
+  cartItems = cartItems.filter(function(i){ return i.id !== id; });
+  renderCart();
+}
+
+function renderCart() {
+  var c = document.getElementById('cartItems');
+  var f = document.getElementById('cartFooter');
+  document.getElementById('cartCount').textContent = cartItems.length;
+  if (!cartItems.length) {
+    c.innerHTML = '<div class="cart-empty"><div class="cart-empty-icon">🛒</div><p>Tu carrito está vacío</p></div>';
+    f.style.display = 'none'; return;
+  }
+  f.style.display = 'block';
+  var h = '';
+  for (var i = 0; i < cartItems.length; i++) {
+    var it = cartItems[i];
+    h += '<div class="cart-item"><div class="cart-item-icon">' + it.icon + '</div><div class="cart-item-info"><strong>' + it.name + '</strong><span>' + it.price + ' COP</span></div><button class="cart-item-remove" type="button" onclick="removeFromCart(' + it.id + ')">🗑</button></div>';
+  }
+  c.innerHTML = h;
+  var t = 0;
+  for (var j = 0; j < cartItems.length; j++) t += cartItems[j].num;
+  document.getElementById('cartTotal').textContent = '$' + t.toLocaleString('es-CO');
+}
+
+// ── FAQ ────────────────────────────────────────────────────────────────────
+var faqItems = document.querySelectorAll('.faq-item');
+for (var fi = 0; fi < faqItems.length; fi++) {
+  (function(item) {
+    var q = item.querySelector('.faq-q');
+    q.addEventListener('click', function() {
+      var open = item.classList.contains('open');
+      for (var x = 0; x < faqItems.length; x++) faqItems[x].classList.remove('open');
+      if (!open) item.classList.add('open');
+    });
+  })(faqItems[fi]);
+}
+
+// ── DEMO TABS ──────────────────────────────────────────────────────────────
+function switchDemo(type) {
+  document.getElementById('batonDemo').style.display = type === 'baton' ? '' : 'none';
+  document.getElementById('vasoDemo').style.display  = type === 'vaso'  ? '' : 'none';
+  document.getElementById('tabBaton').className = 'dtab' + (type === 'baton' ? ' active' : '');
+  document.getElementById('tabVaso').className  = 'dtab' + (type === 'vaso'  ? ' active' : '');
+}
+document.getElementById('tabBaton').addEventListener('click', function(){ switchDemo('baton'); });
+document.getElementById('tabVaso').addEventListener('click',  function(){ switchDemo('vaso'); });
+
+// ── PRODUCT SELECTOR ───────────────────────────────────────────────────────
+var priceLabels = { baton: '$280.000', vaso: '$250.000', kit: '$870.000' };
+var priceNums   = { baton: 280000,     vaso: 250000,     kit: 870000 };
+var productNames = { baton: 'Bastón Ultrasónico VISOUND', vaso: 'Vaso Medidor Ultrasónico', kit: 'Kit Completo VISOUND (Bastón + Vaso)' };
+var selProd = '';
+
+function selectFormProduct(type) {
+  selProd = type;
+  var types = ['baton','vaso','kit'];
+  for (var i = 0; i < types.length; i++) {
+    document.getElementById('choice-' + types[i]).className = 'product-choice' + (types[i] === type ? ' selected' : '');
+  }
+  var si = document.querySelectorAll('.summary-item');
+  for (var j = 0; j < si.length; j++) si[j].classList.remove('active');
+  document.getElementById('sum-' + type).classList.add('active');
+  document.getElementById('summaryTotal').textContent = priceLabels[type] + ' COP';
+}
+
+function goToProduct(type) {
+  goTo('pedido');
+  setTimeout(function(){ selectFormProduct(type); }, 400);
+}
+
+['baton','vaso','kit'].forEach(function(t) {
+  var el = document.getElementById('choice-' + t);
+  el.addEventListener('click', function(){ selectFormProduct(t); });
+});
+
+// ── PRODUCT CARDS ──────────────────────────────────────────────────────────
+document.getElementById('cardBaton').addEventListener('click', function(e) {
+  if (e.target === document.getElementById('btnAddBaton') || document.getElementById('btnAddBaton').contains(e.target)) {
+    e.stopPropagation();
+    addToCart('Bastón Ultrasónico', '$280.000', '🦯', 280000);
+  } else {
+    goToProduct('baton');
+  }
+});
+document.getElementById('cardVaso').addEventListener('click', function(e) {
+  if (e.target === document.getElementById('btnAddVaso') || document.getElementById('btnAddVaso').contains(e.target)) {
+    e.stopPropagation();
+    addToCart('Vaso Medidor Ultrasónico', '$250.000', '🥤', 250000);
+  } else {
+    goToProduct('vaso');
+  }
+});
+
+// ── CART BUTTONS ───────────────────────────────────────────────────────────
+document.getElementById('btnCarrito').addEventListener('click', toggleCart);
+document.getElementById('btnCerrarCarrito').addEventListener('click', function(){ document.getElementById('cartOverlay').classList.remove('show'); });
+document.getElementById('cartOverlay').addEventListener('click', function(e){
+  if (!document.getElementById('cartDrawer').contains(e.target)) {
+    document.getElementById('cartOverlay').classList.remove('show');
+  }
+});
+document.getElementById('btnCheckout').addEventListener('click', function(){
+  document.getElementById('cartOverlay').classList.remove('show');
+  goTo('pedido');
+});
+document.getElementById('btnAddKit').addEventListener('click', function(){
+  addToCart('Kit Completo VISOUND', '$870.000', '🦯🥤', 870000);
+});
+
+// ── NAV BUTTONS ────────────────────────────────────────────────────────────
+document.getElementById('btnVerProductos').addEventListener('click', function(){ goTo('productos'); });
+document.getElementById('btnComoFunciona').addEventListener('click', function(){ goTo('como-funciona'); });
+
+// ── WHATSAPP ORDER ─────────────────────────────────────────────────────────
+var WA_NUMBER = '573016884019';
+
+function buildWAMessage() {
+  var nombre    = (document.getElementById('fNombre').value || '').trim();
+  var telefono  = (document.getElementById('fTelefono').value || '').trim();
+  var correo    = (document.getElementById('fCorreo').value || '').trim();
+  var direccion = (document.getElementById('fDireccion').value || '').trim();
+  var pago      = (document.getElementById('fPago').value || '').trim();
+  var mensaje   = (document.getElementById('fMensaje').value || '').trim();
+
+  var producto  = selProd ? productNames[selProd] : '';
+  var precio    = selProd ? priceLabels[selProd] + ' COP' : '';
+
+  var lines = [
+    '🛒 *NUEVO PEDIDO VISOUND*',
+    '',
+    '📦 *Producto:* ' + producto,
+    '💰 *Precio:* ' + precio,
+    '',
+    '👤 *Nombre:* ' + nombre,
+    '📱 *Teléfono:* ' + telefono,
+    '✉️ *Correo:* ' + correo,
+    '📍 *Dirección:* ' + direccion,
+    '💳 *Forma de pago:* ' + pago,
+  ];
+  if (mensaje) lines.push('📝 *Nota:* ' + mensaje);
+  lines.push('', '¡Hola! Quiero confirmar este pedido. 🙌');
+  return lines.join('\n');
+}
+
+document.getElementById('btnEnviar').addEventListener('click', function() {
+  // Validaciones
+  var nombre    = (document.getElementById('fNombre').value || '').trim();
+  var telefono  = (document.getElementById('fTelefono').value || '').trim();
+  var correo    = (document.getElementById('fCorreo').value || '').trim();
+  var direccion = (document.getElementById('fDireccion').value || '').trim();
+  var pago      = (document.getElementById('fPago').value || '').trim();
+
+  if (!selProd)    { alert('Por favor selecciona un producto.'); return; }
+  if (!nombre)     { alert('Por favor ingresa tu nombre.'); return; }
+  if (!telefono)   { alert('Por favor ingresa tu teléfono / WhatsApp.'); return; }
+  if (!correo)     { alert('Por favor ingresa tu correo electrónico.'); return; }
+  if (!direccion)  { alert('Por favor ingresa tu dirección de entrega.'); return; }
+  if (!pago)       { alert('Por favor selecciona la forma de pago.'); return; }
+
+  var msg = buildWAMessage();
+  var url = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(msg);
+
+  // Actualizar modal
+  document.getElementById('modalMsg').textContent =
+    '¡Gracias ' + nombre + '! Al presionar el botón de abajo se abrirá WhatsApp con toda la información de tu pedido lista para enviar.';
+  document.getElementById('waLink').href = url;
+
+  document.getElementById('successModal').classList.add('show');
+});
+
+// Botón WhatsApp dentro del modal
+document.getElementById('waLink').addEventListener('click', function() {
+  setTimeout(function(){
+    document.getElementById('successModal').classList.remove('show');
+  }, 800);
+});
+
+document.getElementById('btnCerrarModal').addEventListener('click', function(){
+  document.getElementById('successModal').classList.remove('show');
+});
+
+// Cerrar modal al hacer clic fuera
+document.getElementById('successModal').addEventListener('click', function(e){
+  if (e.target === this) this.classList.remove('show');
+});
+
+// ── DEMOS ──────────────────────────────────────────────────────────────────
+var bd = [40,32,24,18,12,8,5,10,18,28,35,40], bi = 0;
+setInterval(function(){
+  var d = bd[bi % bd.length];
+  document.getElementById('distVal').textContent = d + ' cm';
+  document.getElementById('distBar').style.width = (d/40*100) + '%';
+  var s = document.getElementById('distStatus'), b = document.getElementById('distBar');
+  if (d < 15) { s.textContent = '🔴 ¡ALERTA! Obstáculo cercano'; b.style.background = '#ff5555'; }
+  else { s.textContent = '🟢 Camino despejado'; b.style.background = '#00c2cb'; }
+  bi++;
+}, 1200);
+
+var nv = 0, nr = true;
+setInterval(function(){
+  if (nr) nv = Math.min(nv+4, 92); else nv = Math.max(nv-8, 0);
+  if (nv >= 88) { nr = false; setTimeout(function(){ nr = true; }, 2000); }
+  document.getElementById('nivelVal').textContent = nv + '%';
+  document.getElementById('nivelBar').style.width = nv + '%';
+  var ns = document.getElementById('nivelStatus'), va = document.getElementById('vasoAlert');
+  if (nv >= 80) { ns.textContent = '🔴 ¡Detén el llenado!'; va.style.display = ''; }
+  else if (nv >= 60) { ns.textContent = '🟡 Casi lleno'; va.style.display = 'none'; }
+  else { ns.textContent = '🟢 Llenado seguro'; va.style.display = 'none'; }
+}, 300);
+</script>
+</body>
+</html>
